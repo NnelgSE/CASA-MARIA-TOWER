@@ -1,38 +1,42 @@
 
+
 ---
+const baseUrl = import.meta.env.BASE_URL;
+
 const galleryImages = [
   {
-    src: "/images/property-1.jpg",
+    src: `${baseUrl}images/property-1.jpg`,
     alt: "Casa Maria condominium exterior",
     title: "Property Exterior",
   },
   {
-    src: "/images/property-2.jpg",
+    src: `${baseUrl}images/property-2.jpg`,
     alt: "Casa Maria modern living space",
     title: "Living Area",
   },
   {
-    src: "/images/property-3.jpg",
+    src: `${baseUrl}images/property-3.jpg`,
     alt: "Casa Maria bedroom interior",
     title: "Bedroom",
   },
   {
-    src: "/images/property-4.jpg",
+    src: `${baseUrl}images/property-4.jpg`,
     alt: "Casa Maria kitchen interior",
     title: "Kitchen",
   },
   {
-    src: "/images/property-5.jpg",
+    src: `${baseUrl}images/property-5.jpg`,
     alt: "Casa Maria condominium amenities",
     title: "Amenities",
   },
   {
-    src: "/images/property-6.jpg",
+    src: `${baseUrl}images/property-6.jpg`,
     alt: "Casa Maria building surroundings",
     title: "Surroundings",
   },
 ];
 ---
+
 
 <section id="gallery" class="property-gallery">
   <div class="gallery-container">
