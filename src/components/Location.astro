@@ -1,0 +1,255 @@
+
+<section class="location section" id="location">
+  <div class="container">
+
+    <!-- Section heading -->
+    <div class="location-heading">
+      <span class="section-label">FIND YOUR WAY HOME</span>
+      <h2>Discover Our Location</h2>
+      <p>
+        Experience the convenience of city living
+        with CASA MARIA in Davao City.
+      </p>
+    </div>
+
+    <!-- Main location layout -->
+    <div class="location-grid">
+
+      <!-- Location information -->
+      <div class="location-info">
+
+        <span class="location-tag">PROTOTYPE LOCATION</span>
+
+        <h3>Live Close to What Matters.</h3>
+
+        <p class="location-description">
+          CASA MARIA is presented as a condominium
+          development in Davao City, offering a
+          convenient starting point for everyday living.
+        </p>
+
+        <div class="address-block">
+          <span class="info-label">PROPERTY LOCATION</span>
+          <p>CASA MARIA Condominium</p>
+          <p>Davao City, Davao del Sur</p>
+          <p>Philippines</p>
+        </div>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Davao+City+Davao+del+Sur+Philippines"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="location-button"
+        >
+          Explore on Google Maps
+          <span aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+      <!-- Map -->
+      <div class="location-map">
+        <iframe
+          src="https://www.google.com/maps?q=Davao%20City%2C%20Davao%20del%20Sur%2C%20Philippines&output=embed"
+          title="Map showing Davao City, Davao del Sur"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+    </div>
+
+    <!-- Location highlights -->
+    <div class="location-highlights">
+
+      <div class="location-highlight">
+        <span class="highlight-number">01</span>
+        <h4>City Convenience</h4>
+        <p>
+          A city-based setting for everyday activities
+          and urban living.
+        </p>
+      </div>
+
+      <div class="location-highlight">
+        <span class="highlight-number">02</span>
+        <h4>Daily Essentials</h4>
+        <p>
+          Explore shopping, dining, and essential
+          services around Davao City.
+        </p>
+      </div>
+
+      <div class="location-highlight">
+        <span class="highlight-number">03</span>
+        <h4>Connected Living</h4>
+        <p>
+          Discover the different destinations and
+          experiences the city has to offer.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .location {
+    background: var(--color-white);
+  }
+
+  .location-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 55px;
+  }
+
+  .section-label {
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  .location-heading h2 {
+    color: var(--color-heading);
+    font-size: clamp(32px, 4vw, 48px);
+    margin-block: 18px;
+  }
+
+  .location-heading p {
+    color: var(--color-body);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .location-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .location-tag {
+    display: inline-block;
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border: 1px solid var(--color-accent);
+    padding: 8px 12px;
+  }
+
+  .location-info h3 {
+    color: var(--color-heading);
+    font-size: clamp(28px, 3vw, 40px);
+    margin-block: 25px 18px;
+  }
+
+  .location-description {
+    color: var(--color-body);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+  }
+
+  .address-block {
+    border-left: 3px solid var(--color-accent);
+    padding-left: 20px;
+    margin-bottom: 30px;
+  }
+
+  .info-label {
+    display: block;
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+  }
+
+  .address-block p {
+    color: var(--color-heading);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .location-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 15px 22px;
+    font-size: 12px;
+    font-weight: bold;
+    transition: background var(--transition);
+  }
+
+  .location-button:hover {
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  .location-map {
+    width: 100%;
+    min-height: 420px;
+    overflow: hidden;
+    background: var(--color-secondary);
+    border: 1px solid rgba(20, 43, 58, 0.12);
+  }
+
+  .location-map iframe {
+    display: block;
+    width: 100%;
+    height: 420px;
+    border: 0;
+  }
+
+  .location-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 85px;
+    padding-top: 40px;
+    border-top: 1px solid #dedbd4;
+  }
+
+  .location-highlight .highlight-number {
+    color: var(--color-accent);
+    font-size: 12px;
+  }
+
+  .location-highlight h4 {
+    color: var(--color-heading);
+    font-size: 21px;
+    margin-block: 12px;
+  }
+
+  .location-highlight p {
+    color: var(--color-body);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 768px) {
+    .location-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .location-map,
+    .location-map iframe {
+      min-height: 320px;
+      height: 320px;
+    }
+
+    .location-highlights {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 60px;
+    }
+  }
+</style>

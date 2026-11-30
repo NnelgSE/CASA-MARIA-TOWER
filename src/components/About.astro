@@ -1,0 +1,214 @@
+
+<section class="about section" id="about">
+  <div class="container">
+
+    <div class="about-grid">
+
+      <!-- Left: Introduction -->
+      <div class="about-content">
+
+        <span class="section-label">
+          ABOUT CASA MARIA
+        </span>
+
+        <h2>
+          More Than Just a Place.
+          <span>A Place to Belong.</span>
+        </h2>
+
+        <p class="about-description">
+          Welcome to CASA MARIA, where thoughtful
+          living meets comfort and convenience.
+
+          Discover a residential environment designed
+          to make everyday living more meaningful.
+        </p>
+
+        <a href="#gallery" class="about-link">
+          Explore Our Property →
+        </a>
+
+      </div>
+
+      <!-- Right: Visual presentation -->
+      <div class="about-visual">
+
+        <div class="visual-card">
+          <div class="visual-content">
+            <span>CASA MARIA</span>
+            <h3>Designed for Living.</h3>
+            <p>Comfort. Lifestyle. Home.</p>
+          </div>
+        </div>
+
+        <div class="visual-caption">
+          <span>01 / OUR PROPERTY</span>
+          <span>CASA MARIA</span>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Highlights -->
+    <div class="about-highlights">
+
+      <div class="highlight">
+        <span class="highlight-number">01</span>
+        <h3>Comfort</h3>
+        <p>A welcoming residential experience.</p>
+      </div>
+
+      <div class="highlight">
+        <span class="highlight-number">02</span>
+        <h3>Lifestyle</h3>
+        <p>Space to enjoy everyday living.</p>
+      </div>
+
+      <div class="highlight">
+        <span class="highlight-number">03</span>
+        <h3>Convenience</h3>
+        <p>A place designed around daily needs.</p>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--color-secondary);
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .section-label {
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  .about-content h2 {
+    font-size: clamp(36px, 4vw, 54px);
+    margin-block: 25px;
+  }
+
+  .about-content h2 span {
+    display: block;
+    color: var(--color-accent);
+  }
+
+  .about-description {
+    max-width: 490px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .about-link {
+    display: inline-block;
+    margin-top: 30px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: 1px solid var(--color-accent);
+    padding-bottom: 8px;
+  }
+
+  .about-visual {
+    width: 100%;
+  }
+
+  .visual-card {
+  min-height: 380px;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(20, 43, 58, 0.96),
+      rgba(20, 43, 58, 0.78)
+    ),
+    linear-gradient(
+      45deg,
+      #29495B,
+      #142B3A
+    );
+  display: flex;
+  align-items: flex-end;
+  padding: 40px;
+  border-left: 4px solid var(--color-accent);
+}
+
+  .visual-content span {
+    color: var(--color-accent);
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .visual-content h3 {
+    color: white;
+    font-size: 36px;
+    margin-block: 15px;
+  }
+
+  .visual-content p {
+    color: #eeeeee;
+    font-size: 13px;
+  }
+
+  .visual-caption {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  color: var(--color-body);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+  .about-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 100px;
+    border-top: 1px solid #dedbd4;
+    padding-top: 40px;
+  }
+
+  .highlight-number {
+    color: var(--color-accent);
+    font-size: 12px;
+  }
+
+  .highlight h3 {
+    font-size: 24px;
+    margin-block: 12px;
+  }
+
+  .highlight p {
+    font-size: 13px;
+  }
+
+  @media (max-width: 768px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .visual-card {
+      min-height: 300px;
+    }
+
+    .about-highlights {
+      grid-template-columns: 1fr;
+      gap: 30px;
+      margin-top: 60px;
+    }
+  }
+</style>

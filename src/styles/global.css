@@ -1,0 +1,89 @@
+/* =================================
+   CASA MARIA DESIGN SYSTEM
+================================= */
+
+
+:root {
+    /* CASA MARIA brand colors */
+    --color-primary: #16143a;
+    --color-secondary: #F7F5F0;
+    --color-accent: #e0960d;
+
+    /* Text colors */
+    --color-heading: #252525;
+    --color-body: #626262;
+    --color-white: #FFFFFF;
+    --color-black: #000000;
+
+    /* Typography */
+    --font-heading: Georgia, serif;
+    --font-body: Arial, sans-serif;
+
+    /* Layout */
+    --container-width: 1200px;
+    --section-spacing: 96px;
+
+    /* Effects */
+    --transition: 0.3s ease;
+}
+
+/* Reset */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-body);
+    background: var(--color-white);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    color: var(--color-heading);
+    line-height: 1.2;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Reusable container */
+
+.container {
+    width: min(100% - 40px, var(--container-width));
+    margin-inline: auto;
+}
+
+/* Responsive spacing */
+
+.section {
+    padding-block: var(--section-spacing);
+}
+
+@media (max-width: 768px) {
+    :root {
+        --section-spacing: 64px;
+    }
+
+    .container {
+        width: min(100% - 32px, var(--container-width));
+    }
+}

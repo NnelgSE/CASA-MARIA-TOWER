@@ -1,0 +1,460 @@
+
+---
+const galleryImages = [
+  {
+    src: "/images/property-1.jpg",
+    alt: "Casa Maria condominium exterior",
+    title: "Property Exterior",
+  },
+  {
+    src: "/images/property-2.jpg",
+    alt: "Casa Maria modern living space",
+    title: "Living Area",
+  },
+  {
+    src: "/images/property-3.jpg",
+    alt: "Casa Maria bedroom interior",
+    title: "Bedroom",
+  },
+  {
+    src: "/images/property-4.jpg",
+    alt: "Casa Maria kitchen interior",
+    title: "Kitchen",
+  },
+  {
+    src: "/images/property-5.jpg",
+    alt: "Casa Maria condominium amenities",
+    title: "Amenities",
+  },
+  {
+    src: "/images/property-6.jpg",
+    alt: "Casa Maria building surroundings",
+    title: "Surroundings",
+  },
+];
+---
+
+<section id="gallery" class="property-gallery">
+  <div class="gallery-container">
+
+    <div class="gallery-heading">
+      <span class="section-label">OUR PROPERTY</span>
+
+      <h2>Explore Casa Maria</h2>
+
+      <p>
+        Discover the spaces, interiors, and features
+        that make Casa Maria a place to call home.
+      </p>
+    </div>
+
+    <div class="gallery-grid" id="propertyGallery">
+      {galleryImages.map((image) => (
+        <div class="gallery-item">
+          <img
+            src={image.src}
+            alt={image.alt}
+            loading="lazy"
+            decoding="async"
+            />
+          
+
+          <div class="gallery-overlay">
+            <span>{image.title}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+
+<div class="lightbox" id="galleryLightbox" aria-hidden="true">
+  <button
+    class="lightbox-close"
+    id="lightboxClose"
+    type="button"
+    aria-label="Close image viewer"
+  >
+    &times;
+  </button>
+
+
+  <button
+    class="lightbox-nav lightbox-prev"
+    id="lightboxPrev"
+    type="button"
+    aria-label="Previous image"
+  >
+    &#10094;
+  </button>
+
+  <button
+    class="lightbox-nav lightbox-next"
+    id="lightboxNext"
+    type="button"
+    aria-label="Next image"
+  >
+    &#10095;
+  </button>
+
+
+  <img
+    src=""
+    alt=""
+    class="lightbox-image"
+    id="lightboxImage"
+  />
+
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
+
+
+<style>
+  .property-gallery {
+  padding: 100px 6%;
+  background: var(--color-secondary);
+}
+
+  .gallery-container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .gallery-heading {
+    text-align: center;
+    margin-bottom: 50px;
+  }
+
+  .section-label {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.gallery-heading h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--color-heading);
+  margin: 15px 0;
+}
+
+.gallery-heading p {
+  max-width: 600px;
+  margin: 0 auto;
+  color: var(--color-body);
+  line-height: 1.7;
+}
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 14px;
+    aspect-ratio: 4 / 3;
+    cursor: pointer;
+  }
+
+  .gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+  background: var(--color-primary);
+  box-shadow: 0 8px 24px rgba(20, 43, 58, 0.08);
+}
+
+  .gallery-item:hover img {
+    transform: scale(1.08);
+  }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    color: #fff;
+    font-weight: 600;
+    background: linear-gradient(
+    transparent 55%,
+     rgba(62, 99, 150, 0.88)
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+
+/* LIGHTBOX */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background: rgba(0, 0, 0, 0.92);
+
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.lightbox.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-image {
+  max-width: 90%;
+  max-height: 80vh;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.lightbox-caption {
+  color: white;
+  margin-top: 18px;
+  font-size: 15px;
+  text-align: center;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  border: none;
+  background: transparent;
+  color: white;
+  font-size: 42px;
+  cursor: pointer;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.15);
+}
+
+
+/* LIGHTBOX NAVIGATION */
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 60px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.lightbox-nav:hover {
+  background: #B89B65;
+}
+
+.lightbox-prev {
+  left: 25px;
+}
+
+.lightbox-next {
+  right: 25px;
+}
+
+@media (max-width: 600px) {
+  .lightbox-nav {
+    width: 38px;
+    height: 48px;
+    font-size: 19px;
+  }
+
+  .lightbox-prev {
+    left: 8px;
+  }
+
+  .lightbox-next {
+    right: 8px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .lightbox {
+    padding: 20px 12px;
+  }
+
+  .lightbox-image {
+    max-width: 100%;
+    max-height: 75vh;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    right: 18px;
+  }
+}
+
+  .gallery-item:hover .gallery-overlay {
+    opacity: 1;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .property-gallery {
+      padding: 70px 5%;
+    }
+
+    .gallery-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .gallery-overlay {
+      opacity: 1;
+    }
+  }
+</style>
+
+
+<script>
+
+
+const propertyGallery = document.querySelector("#propertyGallery");
+
+const galleryLightbox = document.querySelector("#galleryLightbox");
+const lightboxImage = document.querySelector("#lightboxImage");
+const lightboxCaption = document.querySelector("#lightboxCaption");
+const lightboxClose = document.querySelector("#lightboxClose");
+
+const lightboxPrev = document.querySelector("#lightboxPrev");
+const lightboxNext = document.querySelector("#lightboxNext");
+
+// Get all gallery items
+const galleryItems = Array.from(
+  document.querySelectorAll<HTMLElement>(
+    "#propertyGallery .gallery-item"
+  )
+);
+
+let currentImageIndex = 0;
+
+// Display an image based on its index
+function showLightboxImage(index: number) {
+  const galleryItem = galleryItems[index];
+  const image = galleryItem?.querySelector("img");
+
+  if (
+    !(image instanceof HTMLImageElement) ||
+    !(galleryLightbox instanceof HTMLElement) ||
+    !(lightboxImage instanceof HTMLImageElement) ||
+    !(lightboxCaption instanceof HTMLElement)
+  ) return;
+
+  currentImageIndex = index;
+
+  lightboxImage.src = image.src;
+  lightboxImage.alt = image.alt;
+  lightboxCaption.textContent = image.alt;
+
+  galleryLightbox.classList.add("active");
+  galleryLightbox.setAttribute("aria-hidden", "false");
+}
+
+// Open lightbox using event delegation
+propertyGallery?.addEventListener("click", (event) => {
+  const target = event.target;
+
+  if (!(target instanceof HTMLElement)) return;
+
+  const galleryItem = target.closest(".gallery-item");
+
+  if (!(galleryItem instanceof HTMLElement)) return;
+
+  const index = galleryItems.indexOf(galleryItem);
+
+  if (index === -1) return;
+
+  showLightboxImage(index);
+});
+
+// Navigate to previous image
+lightboxPrev?.addEventListener("click", () => {
+  const previousIndex =
+    (currentImageIndex - 1 + galleryItems.length) %
+    galleryItems.length;
+
+  showLightboxImage(previousIndex);
+});
+
+// Navigate to next image
+lightboxNext?.addEventListener("click", () => {
+  const nextIndex =
+    (currentImageIndex + 1) % galleryItems.length;
+
+  showLightboxImage(nextIndex);
+});
+
+// Reusable close function
+function closeLightbox() {
+  if (!(galleryLightbox instanceof HTMLElement)) return;
+
+  galleryLightbox.classList.remove("active");
+  galleryLightbox.setAttribute("aria-hidden", "true");
+}
+
+// Close button
+lightboxClose?.addEventListener("click", closeLightbox);
+
+// Close by clicking the dark background
+galleryLightbox?.addEventListener("click", (event) => {
+  if (event.target === galleryLightbox) {
+    closeLightbox();
+  }
+});
+
+// Keyboard navigation
+document.addEventListener("keydown", (event) => {
+  if (!(galleryLightbox instanceof HTMLElement)) return;
+
+  if (!galleryLightbox.classList.contains("active")) return;
+
+  if (event.key === "Escape") {
+    closeLightbox();
+  }
+
+  if (event.key === "ArrowLeft") {
+    const previousIndex =
+      (currentImageIndex - 1 + galleryItems.length) %
+      galleryItems.length;
+
+    showLightboxImage(previousIndex);
+  }
+
+  if (event.key === "ArrowRight") {
+    const nextIndex =
+      (currentImageIndex + 1) % galleryItems.length;
+
+    showLightboxImage(nextIndex);
+  }
+});
+
+</script>
+

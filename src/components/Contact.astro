@@ -1,0 +1,411 @@
+
+<section class="contact section" id="contact">
+  <div class="container">
+
+    <!-- Section heading -->
+    <div class="contact-heading">
+      <span class="section-label">GET IN TOUCH</span>
+      <h2>Let's Find Your Place.</h2>
+      <p>
+        Interested in CASA MARIA? Send us an inquiry
+        and let us help you explore your next home.
+      </p>
+    </div>
+
+    <!-- Contact layout -->
+    <div class="contact-grid">
+
+      <!-- Contact information -->
+      <div class="contact-info">
+
+        <span class="contact-tag">CASA MARIA</span>
+
+        <h3>We're Here to Help.</h3>
+
+        <p class="contact-description">
+          Have questions about our property?
+          Get in touch with us through the contact
+          information or send us a message.
+        </p>
+
+        <div class="contact-detail">
+          <span class="detail-label">LOCATION</span>
+          <p>Davao City, Davao del Sur, Philippines</p>
+        </div>
+
+        <div class="contact-detail">
+          <span class="detail-label">EMAIL</span>
+          <p>hello@casamaria.example</p>
+        </div>
+
+        <div class="contact-detail">
+          <span class="detail-label">PHONE</span>
+          <p>+63 900 000 0000</p>
+        </div>
+
+        <div class="contact-note">
+          <span>01 / YOUR NEXT CHAPTER</span>
+          <p>Let's make room for what matters.</p>
+        </div>
+
+      </div>
+
+      <!-- Inquiry form -->
+      <div class="contact-form-wrapper">
+
+        <h3>Send an Inquiry</h3>
+        <p class="form-description">
+          Fill out the form below and we'll be glad to hear from you.
+        </p>
+
+        <form id="inquiryForm">
+
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Enter your full name"
+              required
+            />
+          </div>
+
+          <div class="form-row">
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="+63 9XX XXX XXXX"
+              />
+            </div>
+
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Inquiry Type</label>
+            <select id="subject" name="subject" required>
+              <option value="" disabled selected>
+                Select an inquiry type
+              </option>
+              <option value="property-information">
+                Property Information
+              </option>
+              <option value="unit-availability">
+                Unit Availability
+              </option>
+              <option value="site-visit">
+                Schedule a Site Visit
+              </option>
+              <option value="other">
+                Other Inquiry
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              placeholder="How can we help you?"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="contact-submit">
+            Send Inquiry
+            <span aria-hidden="true">→</span>
+          </button>
+
+          <p
+            id="formStatus"
+            class="form-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<style>
+  .contact {
+    background: var(--color-secondary);
+  }
+
+  /* Section heading */
+  .contact-heading {
+    max-width: 650px;
+    text-align: center;
+    margin: 0 auto 55px;
+  }
+
+  .section-label {
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  .contact-heading h2 {
+    color: var(--color-heading);
+    font-size: clamp(32px, 4vw, 48px);
+    margin-block: 18px;
+  }
+
+  .contact-heading p {
+    color: var(--color-body);
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  /* Main layout */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  /* Contact information */
+  .contact-info {
+    background: var(--color-primary);
+    color: var(--color-white);
+    padding: 45px 35px;
+    min-height: 100%;
+  }
+
+  .contact-tag {
+    display: inline-block;
+    color: var(--color-accent);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+  }
+
+  .contact-info h3 {
+    color: var(--color-white);
+    font-size: clamp(28px, 3vw, 38px);
+    margin-block: 25px 18px;
+  }
+
+  .contact-description {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+  }
+
+  .contact-detail {
+    margin-bottom: 25px;
+  }
+
+  .detail-label {
+    display: block;
+    color: var(--color-accent);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .contact-detail p {
+    color: var(--color-white);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-note {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin-top: 45px;
+    padding-top: 25px;
+  }
+
+  .contact-note span {
+    color: var(--color-accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .contact-note p {
+    color: var(--color-white);
+    font-family: var(--font-heading);
+    font-size: 19px;
+    margin-top: 12px;
+  }
+
+  /* Inquiry form */
+  .contact-form-wrapper {
+    background: var(--color-white);
+    padding: 45px;
+    box-shadow: 0 10px 35px rgba(20, 43, 58, 0.06);
+  }
+
+  .contact-form-wrapper h3 {
+    color: var(--color-heading);
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .form-description {
+    color: var(--color-body);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+  }
+
+  .form-group label {
+    color: var(--color-heading);
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 15px;
+    border: 1px solid #dedbd4;
+    border-radius: 0;
+    outline: none;
+    background: var(--color-white);
+    color: var(--color-heading);
+    font-family: var(--font-body);
+    font-size: 13px;
+    transition: border-color var(--transition);
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--color-accent);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: #999999;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  /* Submit button */
+  .contact-submit {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 22px;
+    border: none;
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background var(--transition);
+  }
+
+  .contact-submit:hover {
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+
+  .form-status {
+    margin-top: 15px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Responsive layout */
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+      gap: 35px;
+    }
+
+    .contact-info {
+      min-height: auto;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-info,
+    .contact-form-wrapper {
+      padding: 30px 22px;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .contact-heading {
+      margin-bottom: 40px;
+    }
+  }
+</style>
+
+<script>
+  const inquiryForm = document.querySelector("#inquiryForm");
+  const formStatus = document.querySelector("#formStatus");
+
+  if (
+    inquiryForm instanceof HTMLFormElement &&
+    formStatus instanceof HTMLElement
+  ) {
+    inquiryForm.addEventListener("submit", (event) => {
+      // Prevent the browser's default form submission
+      event.preventDefault();
+
+      // Check form validity
+      if (!inquiryForm.reportValidity()) {
+        return;
+      }
+
+      // Display prototype confirmation
+      formStatus.textContent =
+        "Thank you for your inquiry! This is a demonstration form. Your message has not been sent.";
+
+      // Clear all form fields
+      inquiryForm.reset();
+    });
+  }
+</script>
